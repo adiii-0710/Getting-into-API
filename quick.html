@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location finder</title>
+
+</head>
+<style>
+/* ================= BASIC RESET ================= */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#0f2027;
+}
+
+/* ================= ANIMATED BACKGROUND ================= */
+
+.circles-background{
+    position:fixed;
+    inset:0;
+
+    /* Star series pattern */
+    background:
+        repeating-radial-gradient(
+            circle,
+            rgba(255,255,255,0.9) 0 1px,
+            transparent 2px 80px
+        ),
+        repeating-radial-gradient(
+            circle,
+            rgba(0,255,255,0.6) 0 1.5px,
+            transparent 2px 120px
+        ),
+        repeating-radial-gradient(
+            circle,
+            rgba(255,0,150,0.5) 0 1.2px,
+            transparent 2px 160px
+        ),
+        linear-gradient(135deg,#020024,#090979,#00d4ff);
+
+    background-size:
+        120px 120px,
+        180px 180px,
+        240px 240px,
+        cover;
+
+    animation:starSeriesMove 25s linear infinite;
+}
+
+/* Smooth drifting animation */
+@keyframes starSeriesMove{
+    from{
+        background-position:
+            0 0,
+            0 0,
+            0 0,
+            0 0;
+    }
+    to{
+        background-position:
+            -600px 800px,
+            800px -600px,
+            -1000px 1000px,
+            0 0;
+    }
+}
+
+
+/* ================= GLOW OVERLAY ================= */
+
+.glow{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at center, rgba(255,255,255,0.18), transparent 70%);
+    pointer-events:none;
+}
+
+/* ================= FLOATING DOTS ================= */
+
+.dot{
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:rgb(255, 255, 255);
+    opacity:0.4;
+    animation:float 6s infinite ease-in-out;
+}
+
+.d1{ top:18%; left:12%; animation-delay:0s; }
+.d2{ top:75%; left:80%; animation-delay:2s; }
+.d3{ top:45%; left:60%; animation-delay:4s; }
+
+@keyframes float{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-25px); }
+    100%{ transform:translateY(0); }
+}
+
+/* ================= MAIN CARD ================= */
+
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(40, 64, 152, 0.93);
+    padding:40px 55px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,0.45);
+}
+
+.card h2{
+    margin-bottom:25px;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    padding:14px 36px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#208e78;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4500;
+    box-shadow:0 0 18px #ff7f50;
+    transform:scale(1.1);
+}
+
+/* ================= INPUT ================= */
+
+input{
+    width:80%;
+    padding:12px;
+    border-radius:18px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* ================= LOCATION TEXT ================= */
+
+#loc{
+    margin-top:25px;
+    font-size:18px;
+    font-weight:bold;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Layers -->
+<div class="circles-background"></div>
+<div class="glow"></div>
+
+<!-- Decorative Dots -->
+<span class="dot d1"></span>
+<span class="dot d2"></span>
+<span class="dot d3"></span>
+
+<!-- Main Card -->
+<div class="card">
+    <h2>📍 Location Finder</h2>
+
+    <button onclick="getLocation()">Show My Location</button>
+
+    <p id="loc"></p>
+
+    <input id="n" placeholder="Enter name">
+    <br><br>
+
+    <button onclick="save()">Save</button>
+</div>
+        <script>
+            function getLocation() {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    document.getElementById("loc").innerHTML =
+                        "Latitude:" + position.coords.latitude +
+                        "<br>Longtitude:" + position.coords.longitude;
+                });
+            }
+            function save() { localStorage.setItem("user", n.value); }
+
+
+        </script>
+</body>
+
+</html>
